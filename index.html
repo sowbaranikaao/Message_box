@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message box</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<style> 
+        *{
+            margin=0;
+            padding=0;
+            background-color:aqua;
+            font-family: 'Poppins', sans-serif;
+
+        }
+        body{
+            text-align: center;
+        }
+        .whole{
+            margin-top: 200px;
+            border: 2px;
+            border-color: black;
+            border-radius: 10px;
+            border-style: solid;
+            padding:10px;
+            display:inline-block;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3), 
+                  inset 0 2px 6px rgba(255, 255, 255, 0.6);
+        }
+    </style>
+<body>
+    <section class="whole">
+        <h2>Message Box</h2>
+        <p>200 characters max</p>
+        <textarea id="txtarea" placeholder="Type your message..."></textarea>
+        <p id="lettercount">0/200 characters</p>
+        <p id="warning">⚠You're reached the character limit!</p>
+    </section>
+    <script>
+        const txtarea = document.getElementById('txtarea');
+        const lettercount = document.getElementById('lettercount');
+        const warning = document.getElementById('warning');
+        const maxChar=200;
+        txtarea.addEventListener('input',()=>{
+            let txtlength=txtarea.value.length;
+            if(txtlength>=maxChar){
+                txtarea.value=txtarea.value.slice(0,maxChar);
+                warning.style.display='block';
+            }else{
+                warning.style.display='none';
+            }
+            txtlength=txtarea.value.length;
+            lettercount.textContent=`${txtlength}/${maxChar} characters`;
+        })
+    </script>
+</body>
+</html>
